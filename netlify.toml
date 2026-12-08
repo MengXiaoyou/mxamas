@@ -1,0 +1,17 @@
+[build]
+  command = "mkdir -p dist && cp index.html favicon.png standalone-export.js dist/ && cp -r assets audio fonts mediapipe dist/"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+
+[[redirects]]
+  from = "/api/gift"
+  to = "/.netlify/functions/gift"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
